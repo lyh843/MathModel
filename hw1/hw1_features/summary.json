@@ -1,0 +1,28 @@
+{
+  "best_by_validation": {
+    "name": "power13",
+    "dim": 13,
+    "description": "每通道增加 0.5、1.5、2 次幂",
+    "sigma": 0,
+    "centers": "[]",
+    "lam": 0.01,
+    "pixel_error": 3.1015658471663885,
+    "val_pixel_error": 3.116293279892663,
+    "raw_pixel_error": 3.2040591557587503,
+    "seconds": 0.6215880650015606
+  },
+  "selection": "minimum val_pixel_error; all models then refit on all img1 pixels",
+  "seed": 2026,
+  "lam": 0.01,
+  "dtype": "float64",
+  "device": "cpu",
+  "fit_pixels": 936115,
+  "val_pixels": 234029,
+  "python": "3.11.16",
+  "torch": "2.14.0+cu130",
+  "input_sha256": {
+    "img1_input.png": "60daea4402a50ba5cb0d50eb28d2b056d83368981980b075342a0a8588916e44",
+    "img2_input.png": "8d36365b4b7c650713b2310f0a40ddbb988b1f199f6578d2390940fc0bc4308a",
+    "img1_output.png": "37e37e6c4f28bcf1d0d7ab1121c354659443302d3e3b37e3ac3684cae3954b5b"
+  }
+}
