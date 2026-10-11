@@ -1,0 +1,94 @@
+{
+  "settings": {
+    "epochs": 100,
+    "batch_size": 256,
+    "lr": 0.0003,
+    "seed": 42,
+    "shuffle": false,
+    "objective": "L1 + KL",
+    "recon_weight": 1,
+    "kl_weight": 1,
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "train_images": 60000,
+    "test_images": 10000,
+    "latent_dim": 2,
+    "latent_range": [
+      -3,
+      3
+    ],
+    "grid_points_per_axis": 21,
+    "eval_samples": 5,
+    "eval_seed": 1042,
+    "models": [
+      "baseline_relu",
+      "conv_relu"
+    ],
+    "deterministic_algorithms": true
+  },
+  "metric_definition": "Pixel sum then sample mean. Train metrics are pre-update epoch averages; test metrics use final weights.",
+  "evaluation": "Test L1 averages repeated posterior samples using paired noise. decode(mu) MAE is reported separately. No output clipping in metrics.",
+  "architecture_note": "Deeper ReLU adds one 64-to-64 hidden layer per side. Sigmoid changes hidden activations only. ConvVAE uses two stride-2 Conv2d layers and matching ConvTranspose2d layers, retaining linear latent heads/projection. Parameter counts differ.",
+  "results": {
+    "baseline_relu": {
+      "variant": "baseline_relu",
+      "epoch": 100,
+      "loss": 70.44279332275391,
+      "l1": 65.45214541015625,
+      "kl": 4.990648089090984,
+      "mae_per_pixel": 0.0834848793496891,
+      "seconds": 0.5149116459997458,
+      "test_l1": 66.98475348144532,
+      "test_kl": 4.866852796173096,
+      "test_loss": 71.85160627761842,
+      "test_mae_per_pixel": 0.08543973658347617,
+      "test_decode_mu_mae_per_pixel": 0.084183577043183,
+      "test_l1_by_draw": [
+        66.95933699951172,
+        66.98803059082032,
+        67.01973631591797,
+        67.00377482910156,
+        66.952888671875
+      ],
+      "label": "Baseline / ReLU",
+      "parameters": 435988,
+      "hidden_sizes": [
+        256,
+        64
+      ],
+      "conv_channels": null,
+      "activation": "relu",
+      "total_seconds": 49.27209718999984
+    },
+    "conv_relu": {
+      "variant": "conv_relu",
+      "epoch": 100,
+      "loss": 72.8765682373047,
+      "l1": 68.06428819173178,
+      "kl": 4.812280004119874,
+      "mae_per_pixel": 0.08681669412210685,
+      "seconds": 1.0313074160003453,
+      "test_l1": 68.63008831542969,
+      "test_kl": 4.826352485656739,
+      "test_loss": 73.45644080108643,
+      "test_mae_per_pixel": 0.08753837795335419,
+      "test_decode_mu_mae_per_pixel": 0.08630992677649674,
+      "test_l1_by_draw": [
+        68.56078955078125,
+        68.59955568847657,
+        68.72016695556641,
+        68.65410246582032,
+        68.6158269165039
+      ],
+      "label": "Conv2d / ReLU",
+      "parameters": 88645,
+      "hidden_sizes": null,
+      "conv_channels": [
+        32,
+        64
+      ],
+      "activation": "relu",
+      "total_seconds": 107.08496175000073
+    }
+  }
+}

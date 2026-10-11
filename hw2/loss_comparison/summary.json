@@ -1,0 +1,91 @@
+{
+  "settings": {
+    "epochs": 100,
+    "batch_size": 256,
+    "lr": 0.0003,
+    "seed": 42,
+    "shuffle": false,
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "architecture": [
+      784,
+      256,
+      64,
+      2,
+      64,
+      256,
+      784
+    ],
+    "training_images": 60000,
+    "latent_range": [
+      -3,
+      3
+    ],
+    "grid_points_per_axis": 21,
+    "deterministic_algorithms": true
+  },
+  "metric_definition": "Pixel sum then sample mean; training averages measured before each optimizer step with sampled z.",
+  "comparison_note": "Weighted total losses have different scales; compare unweighted L1/MSE and latent images separately.",
+  "results": {
+    "mse_kl": {
+      "config": "mse_kl",
+      "epoch": 100,
+      "loss": 34.40506110738119,
+      "l1": 73.22384032389323,
+      "mse": 29.202136751302085,
+      "kl": 5.202924487559001,
+      "mae_per_pixel": 0.09339775551516993,
+      "mse_per_pixel": 0.03724762340727307,
+      "seconds": 0.44451308800034894,
+      "label": "MSE + KL",
+      "recon_weight": 1.0,
+      "kl_weight": 1.0,
+      "total_seconds": 47.7929376710008
+    },
+    "l1_kl": {
+      "config": "l1_kl",
+      "epoch": 100,
+      "loss": 70.44279332275391,
+      "l1": 65.45214541015625,
+      "mse": 38.48834996744792,
+      "kl": 4.990648089090984,
+      "mae_per_pixel": 0.0834848793496891,
+      "mse_per_pixel": 0.049092283121744795,
+      "seconds": 0.5012039849998473,
+      "label": "L1 + KL",
+      "recon_weight": 1.0,
+      "kl_weight": 1.0,
+      "total_seconds": 47.4676369889994
+    },
+    "l1_half_kl": {
+      "config": "l1_half_kl",
+      "epoch": 100,
+      "loss": 68.01471049804688,
+      "l1": 65.09607633463541,
+      "mse": 38.15040369059245,
+      "kl": 5.837268536376953,
+      "mae_per_pixel": 0.08303070961050435,
+      "mse_per_pixel": 0.04866122919718424,
+      "seconds": 0.45316565000030096,
+      "label": "L1 + 0.5 KL",
+      "recon_weight": 1.0,
+      "kl_weight": 0.5,
+      "total_seconds": 49.17524632000004
+    },
+    "half_l1_kl": {
+      "config": "half_l1_kl",
+      "epoch": 100,
+      "loss": 37.54902418619792,
+      "l1": 67.085624609375,
+      "mse": 40.289277091471355,
+      "kl": 4.006211946614584,
+      "mae_per_pixel": 0.08556839873644771,
+      "mse_per_pixel": 0.051389384045244076,
+      "seconds": 0.4441309799994997,
+      "label": "0.5 L1 + KL",
+      "recon_weight": 0.5,
+      "kl_weight": 1.0,
+      "total_seconds": 46.56786364599975
+    }
+  }
+}

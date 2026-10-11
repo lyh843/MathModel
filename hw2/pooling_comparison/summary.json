@@ -1,0 +1,132 @@
+{
+  "settings": {
+    "epochs": 100,
+    "batch_size": 256,
+    "lr": 0.0003,
+    "seed": 42,
+    "shuffle": false,
+    "objective": "L1 + KL",
+    "recon_weight": 1,
+    "kl_weight": 1,
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "train_images": 60000,
+    "test_images": 10000,
+    "latent_dim": 2,
+    "latent_range": [
+      -3,
+      3
+    ],
+    "grid_points_per_axis": 21,
+    "eval_samples": 5,
+    "eval_seed": 1042,
+    "models": [
+      "conv_relu",
+      "conv_hidden_relu",
+      "conv_pool_hidden_relu"
+    ],
+    "deterministic_algorithms": true
+  },
+  "metric_definition": "Pixel sum then sample mean. Train metrics are pre-update epoch averages; test metrics use final weights.",
+  "evaluation": "Test L1 averages repeated posterior samples using paired noise. decode(mu) MAE is reported separately. No output clipping in metrics.",
+  "architecture_note": "ConvVAE uses stride-2 convolution. ProjectedConvVAE adds a 3136-to-64 encoder projection. PooledConvVAE changes downsampling to stride-1 convolution + MaxPool2d with ceil_mode, preserving the same 7x7 final spatial size, 64D projection, decoder, parameters, and initialization as ProjectedConvVAE. Projection increases capacity relative to the direct 2D heads.",
+  "results": {
+    "conv_relu": {
+      "variant": "conv_relu",
+      "epoch": 100,
+      "loss": 72.8765682373047,
+      "l1": 68.06428819173178,
+      "kl": 4.812280004119874,
+      "mae_per_pixel": 0.08681669412210685,
+      "seconds": 1.0824224049993063,
+      "test_l1": 68.63008831542969,
+      "test_kl": 4.826352485656739,
+      "test_loss": 73.45644080108643,
+      "test_mae_per_pixel": 0.08753837795335419,
+      "test_decode_mu_mae_per_pixel": 0.08630992677649674,
+      "test_l1_by_draw": [
+        68.56078955078125,
+        68.59955568847657,
+        68.72016695556641,
+        68.65410246582032,
+        68.6158269165039
+      ],
+      "label": "Conv2d / ReLU",
+      "parameters": 88645,
+      "hidden_sizes": null,
+      "conv_channels": [
+        32,
+        64
+      ],
+      "pooling": null,
+      "activation": "relu",
+      "total_seconds": 109.15890878800019
+    },
+    "conv_hidden_relu": {
+      "variant": "conv_hidden_relu",
+      "epoch": 100,
+      "loss": 71.32128916422526,
+      "l1": 66.31525157877604,
+      "kl": 5.006037404123942,
+      "mae_per_pixel": 0.08458578007496945,
+      "seconds": 1.1940226560000156,
+      "test_l1": 67.064702421875,
+      "test_kl": 5.006625846862793,
+      "test_loss": 72.07132826873779,
+      "test_mae_per_pixel": 0.08554171227279975,
+      "test_decode_mu_mae_per_pixel": 0.08432324562851264,
+      "test_l1_by_draw": [
+        67.03902661132813,
+        67.035555078125,
+        67.12399218750001,
+        67.09575848388673,
+        67.02917974853516
+      ],
+      "label": "Conv2d + 64D",
+      "parameters": 277125,
+      "hidden_sizes": [
+        64
+      ],
+      "conv_channels": [
+        32,
+        64
+      ],
+      "pooling": null,
+      "activation": "relu",
+      "total_seconds": 114.67270610699961
+    },
+    "conv_pool_hidden_relu": {
+      "variant": "conv_pool_hidden_relu",
+      "epoch": 100,
+      "loss": 71.45224102376302,
+      "l1": 66.4027875,
+      "kl": 5.049453451538086,
+      "mae_per_pixel": 0.0846974330357143,
+      "seconds": 1.6568990209998447,
+      "test_l1": 67.45192795654297,
+      "test_kl": 4.918204499816895,
+      "test_loss": 72.37013245635987,
+      "test_mae_per_pixel": 0.08603562239354971,
+      "test_decode_mu_mae_per_pixel": 0.08467315656700912,
+      "test_l1_by_draw": [
+        67.47852692871093,
+        67.42973674316407,
+        67.46385989990235,
+        67.48692087402344,
+        67.40059533691407
+      ],
+      "label": "Conv2d + MaxPool + 64D",
+      "parameters": 277125,
+      "hidden_sizes": [
+        64
+      ],
+      "conv_channels": [
+        32,
+        64
+      ],
+      "pooling": "MaxPool2d(2, ceil_mode=True)",
+      "activation": "relu",
+      "total_seconds": 171.8140891029998
+    }
+  }
+}

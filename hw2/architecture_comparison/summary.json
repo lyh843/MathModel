@@ -1,0 +1,118 @@
+{
+  "settings": {
+    "epochs": 100,
+    "batch_size": 256,
+    "lr": 0.0003,
+    "seed": 42,
+    "shuffle": false,
+    "objective": "L1 + KL",
+    "recon_weight": 1,
+    "kl_weight": 1,
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "train_images": 60000,
+    "test_images": 10000,
+    "latent_dim": 2,
+    "latent_range": [
+      -3,
+      3
+    ],
+    "grid_points_per_axis": 21,
+    "eval_samples": 5,
+    "eval_seed": 1042,
+    "deterministic_algorithms": true
+  },
+  "metric_definition": "Pixel sum then sample mean. Train metrics are pre-update epoch averages; test metrics use final weights.",
+  "evaluation": "Test L1 averages repeated posterior samples using paired noise. decode(mu) MAE is reported separately. No output clipping in metrics.",
+  "architecture_note": "Deeper ReLU adds one 64-to-64 hidden layer per side, increasing parameters. Sigmoid changes hidden activations only.",
+  "results": {
+    "baseline_relu": {
+      "variant": "baseline_relu",
+      "epoch": 100,
+      "loss": 70.44279332275391,
+      "l1": 65.45214541015625,
+      "kl": 4.990648089090984,
+      "mae_per_pixel": 0.0834848793496891,
+      "seconds": 0.44425794600010704,
+      "test_l1": 66.98475348144532,
+      "test_kl": 4.866852796173096,
+      "test_loss": 71.85160627761842,
+      "test_mae_per_pixel": 0.08543973658347617,
+      "test_decode_mu_mae_per_pixel": 0.084183577043183,
+      "test_l1_by_draw": [
+        66.95933699951172,
+        66.98803059082032,
+        67.01973631591797,
+        67.00377482910156,
+        66.952888671875
+      ],
+      "label": "Baseline / ReLU",
+      "parameters": 435988,
+      "hidden_sizes": [
+        256,
+        64
+      ],
+      "activation": "relu",
+      "total_seconds": 47.7704553679996
+    },
+    "deeper_relu": {
+      "variant": "deeper_relu",
+      "epoch": 100,
+      "loss": 71.17626225179036,
+      "l1": 66.50398052164714,
+      "kl": 4.672281753540039,
+      "mae_per_pixel": 0.08482650576740706,
+      "seconds": 0.4897789759997977,
+      "test_l1": 66.95920240478516,
+      "test_kl": 4.564100775146485,
+      "test_loss": 71.52330317993164,
+      "test_mae_per_pixel": 0.08540714592447086,
+      "test_decode_mu_mae_per_pixel": 0.08414577758166254,
+      "test_l1_by_draw": [
+        66.93168161621094,
+        66.98345499267579,
+        67.01563405761719,
+        66.95488989257812,
+        66.91035146484376
+      ],
+      "label": "Deeper / ReLU",
+      "parameters": 444308,
+      "hidden_sizes": [
+        256,
+        64,
+        64
+      ],
+      "activation": "relu",
+      "total_seconds": 53.63667359300052
+    },
+    "baseline_sigmoid": {
+      "variant": "baseline_sigmoid",
+      "epoch": 100,
+      "loss": 85.18325708414714,
+      "l1": 83.05728220214844,
+      "kl": 2.1259749527613323,
+      "mae_per_pixel": 0.10594041097212811,
+      "seconds": 0.443416989999605,
+      "test_l1": 83.33842895996094,
+      "test_kl": 2.1737910472869872,
+      "test_loss": 85.51222000724792,
+      "test_mae_per_pixel": 0.10629901653056242,
+      "test_decode_mu_mae_per_pixel": 0.10573765355324259,
+      "test_l1_by_draw": [
+        83.3235523071289,
+        83.33702490234376,
+        83.33978059082031,
+        83.34520950927735,
+        83.34657749023438
+      ],
+      "label": "Baseline / Sigmoid",
+      "parameters": 435988,
+      "hidden_sizes": [
+        256,
+        64
+      ],
+      "activation": "sigmoid",
+      "total_seconds": 46.993767969000146
+    }
+  }
+}
