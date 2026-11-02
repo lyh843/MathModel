@@ -1,0 +1,12 @@
+# Downloaded datasets
+/data/
+
+# Python and Jupyter caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Model checkpoints; keep experiment figures and report assets versionable.
+*.pt
+*.pth
+*.ckpt

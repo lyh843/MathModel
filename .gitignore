@@ -1,0 +1,32 @@
+# Python and Jupyter caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local Python environments
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Downloaded datasets
+data/
+
+# Model checkpoints; keep experiment figures, metrics, and reports versionable.
+*.pt
+*.pth
+*.ckpt
+
+# Local code analysis artifacts (directory or symlink)
+.codegraph
+
+# Editor and operating system temporary files
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
