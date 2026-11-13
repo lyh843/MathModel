@@ -1,0 +1,9 @@
+{
+  "test_index": 8,
+  "method": "heun",
+  "steps": 100,
+  "reconstruction_mse": 1.0777583838716964e-06,
+  "reconstruction_max_abs_error": 0.005886435508728027,
+  "latent_mean": 0.02652580291032791,
+  "latent_std": 0.5981413722038269
+}
